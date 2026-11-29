@@ -1,6 +1,11 @@
 import type { CollectionConfig } from 'payload'
 
 import { isAdmin, isAdminField, isAdminOrSelf } from '@/access'
+import { emailButton, emailLayout, emailText } from '@/lib/email'
+import { SITE_URL } from '@/lib/site'
+
+// A fixed address, never the request's own host: a forged host would send the reset token elsewhere.
+const adminUrl = process.env.NODE_ENV === 'production' ? SITE_URL : 'http://localhost:3000'
 
 export const Users: CollectionConfig = {
   slug: 'users',
@@ -10,7 +15,22 @@ export const Users: CollectionConfig = {
     useAsTitle: 'email',
     defaultColumns: ['name', 'email', 'role'],
   },
-  auth: true,
+  auth: {
+    forgotPassword: {
+      generateEmailSubject: () => 'Reset your VTEGI admin password',
+      generateEmailHTML: (args) =>
+        emailLayout(
+          'Reset your password',
+          emailText(
+            'Someone asked to reset the password for your VTEGI website admin account. The link below works for one hour.',
+          ) +
+            emailButton(`${adminUrl}/admin/reset/${args?.token}`, 'Choose a new password') +
+            emailText(
+              '<br>If you didn’t ask for this, ignore this email: your password stays the same.',
+            ),
+        ),
+    },
+  },
   access: {
     create: isAdmin,
     read: isAdminOrSelf,
