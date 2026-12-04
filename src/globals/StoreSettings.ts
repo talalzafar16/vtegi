@@ -24,17 +24,6 @@ export const StoreSettings: GlobalConfig = {
       },
     },
     {
-      name: 'showDiscounts',
-      label: 'Show volume discounts on product pages',
-      type: 'checkbox',
-      defaultValue: true,
-      admin: {
-        condition: (data) => Boolean(data?.showPrices),
-        description:
-          'When off, product pages show one price instead of the discount table. Quotes still apply the discounts.',
-      },
-    },
-    {
       name: 'markupPercent',
       label: 'Markup (%)',
       type: 'number',
@@ -44,6 +33,16 @@ export const StoreSettings: GlobalConfig = {
       admin: {
         description:
           'Added to the distributor cost of every product. Example: 20 means cost + 20%. Prices stay hidden until this is set.',
+      },
+    },
+    {
+      name: 'showDiscounts',
+      label: 'Show volume discounts on product pages',
+      type: 'checkbox',
+      defaultValue: true,
+      admin: {
+        description:
+          'When off, product pages show only the one-unit price, without the discount table. Quotes still apply the discounts below.',
       },
     },
     {

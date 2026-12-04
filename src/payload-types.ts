@@ -1368,6 +1368,21 @@ export interface HomePage {
   solutions: {
     heading: string;
     intro: string;
+    /**
+     * The online store tile, shown after the solution tiles.
+     */
+    storeCard: {
+      show?: boolean | null;
+      title: string;
+      description: string;
+      /**
+       * Small line under the description. Leave empty to hide it.
+       */
+      tags?: string | null;
+      ctaLabel: string;
+      showBadge?: boolean | null;
+      badgeText?: string | null;
+    };
   };
   process: {
     heading: string;
@@ -1547,13 +1562,13 @@ export interface StoreSetting {
    */
   showPrices?: boolean | null;
   /**
-   * When off, product pages show one price instead of the discount table. Quotes still apply the discounts.
-   */
-  showDiscounts?: boolean | null;
-  /**
    * Added to the distributor cost of every product. Example: 20 means cost + 20%. Prices stay hidden until this is set.
    */
   markupPercent: number;
+  /**
+   * When off, product pages show only the one-unit price, without the discount table. Quotes still apply the discounts below.
+   */
+  showDiscounts?: boolean | null;
   /**
    * Taken off the price after markup, based on the quantity requested. The highest level reached applies.
    */
@@ -1604,6 +1619,17 @@ export interface HomePageSelect<T extends boolean = true> {
     | {
         heading?: T;
         intro?: T;
+        storeCard?:
+          | T
+          | {
+              show?: T;
+              title?: T;
+              description?: T;
+              tags?: T;
+              ctaLabel?: T;
+              showBadge?: T;
+              badgeText?: T;
+            };
       };
   process?:
     | T
@@ -1757,8 +1783,8 @@ export interface SiteSettingsSelect<T extends boolean = true> {
  */
 export interface StoreSettingsSelect<T extends boolean = true> {
   showPrices?: T;
-  showDiscounts?: T;
   markupPercent?: T;
+  showDiscounts?: T;
   quantityDiscounts?:
     | T
     | {

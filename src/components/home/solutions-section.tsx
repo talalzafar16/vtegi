@@ -13,9 +13,10 @@ import type { HomePage, Solution } from '@/payload-types'
 import { RequestLink } from '@/features/request-form/request-link'
 
 type SolutionsSectionProps = HomePage['solutions'] & { solutions: Solution[] }
+type StoreCardProps = NonNullable<HomePage['solutions']['storeCard']>
 
 /** Request pre-selects the solution in the form below. */
-export function SolutionsSection({ heading, intro, solutions }: SolutionsSectionProps) {
+export function SolutionsSection({ heading, intro, storeCard, solutions }: SolutionsSectionProps) {
   return (
     <Section id="solutions">
       <Reveal className="grid gap-6 lg:grid-cols-2 lg:items-end">
@@ -34,11 +35,13 @@ export function SolutionsSection({ heading, intro, solutions }: SolutionsSection
             </Reveal>
           </li>
         ))}
-        <li>
-          <Reveal delay={solutions.length * 0.06} className="h-full">
-            <StoreCard />
-          </Reveal>
-        </li>
+        {storeCard?.show && (
+          <li>
+            <Reveal delay={solutions.length * 0.06} className="h-full">
+              <StoreCard {...storeCard} />
+            </Reveal>
+          </li>
+        )}
       </ul>
     </Section>
   )
@@ -83,8 +86,8 @@ function SolutionCard({ solution, index }: { solution: Solution; index: number }
   )
 }
 
-/** Hardcoded: the store isn't a CMS solution. */
-function StoreCard() {
+/** Text comes from Home Page → Store tile; the link always goes to the store. */
+function StoreCard({ title, description, tags, ctaLabel, showBadge, badgeText }: StoreCardProps) {
   return (
     <div
       data-tone="dark"
@@ -98,23 +101,23 @@ function StoreCard() {
         <span className="grid size-12 place-items-center rounded-lg bg-brand-700">
           <ShoppingCart aria-hidden className="size-6" />
         </span>
-        <Badge>Coming soon</Badge>
+        {showBadge && badgeText && <Badge>{badgeText}</Badge>}
       </div>
       <Heading as="h3" size="md" className="relative mt-8">
-        VTEGI e-Commerce Store
+        {title}
       </Heading>
-      <p className="relative mt-3 text-ink-400">
-        Browse and purchase hardware, software, and licensing directly.
-      </p>
-      <p className="relative mt-4 font-mono text-[11px] tracking-wider text-ink-500 uppercase">
-        Hardware · Software · Licensing
-      </p>
+      <p className="relative mt-3 text-ink-400">{description}</p>
+      {tags && (
+        <p className="relative mt-4 font-mono text-[11px] tracking-wider text-ink-500 uppercase">
+          {tags}
+        </p>
+      )}
       <div className="relative mt-auto pt-8">
         <Link
           href="/store"
           className="group/store flex items-center justify-between border-t border-white/10 pt-5 text-sm font-semibold"
         >
-          Shop Now
+          {ctaLabel}
           <ArrowRight
             aria-hidden
             className="size-4 transition-transform group-hover/store:translate-x-1"
