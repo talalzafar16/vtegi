@@ -70,6 +70,7 @@ export interface Config {
     solutions: Solution;
     capabilities: Capability;
     partners: Partner;
+    'partner-categories': PartnerCategory;
     pages: Page;
     news: News;
     events: Event;
@@ -92,6 +93,7 @@ export interface Config {
     solutions: SolutionsSelect<false> | SolutionsSelect<true>;
     capabilities: CapabilitiesSelect<false> | CapabilitiesSelect<true>;
     partners: PartnersSelect<false> | PartnersSelect<true>;
+    'partner-categories': PartnerCategoriesSelect<false> | PartnerCategoriesSelect<true>;
     pages: PagesSelect<false> | PagesSelect<true>;
     news: NewsSelect<false> | NewsSelect<true>;
     events: EventsSelect<false> | EventsSelect<true>;
@@ -360,12 +362,36 @@ export interface Partner {
   _order?: string | null;
   name: string;
   logo: number | Media;
-  category: 'distributor' | 'hardware' | 'software' | 'security' | 'cloud';
+  /**
+   * Add new categories under Website → Partner Categories.
+   */
+  partnerCategory: number | PartnerCategory;
   website?: string | null;
   /**
    * Show in the home page logo scroller.
    */
   featured?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Sections of the Partners page, in this order. Drag to reorder.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "partner-categories".
+ */
+export interface PartnerCategory {
+  id: number;
+  _order?: string | null;
+  /**
+   * e.g. "Hardware vendors". Shown as the section heading.
+   */
+  title: string;
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  slug: string;
   updatedAt: string;
   createdAt: string;
 }
@@ -844,6 +870,10 @@ export interface PayloadLockedDocument {
         value: number | Partner;
       } | null)
     | ({
+        relationTo: 'partner-categories';
+        value: number | PartnerCategory;
+      } | null)
+    | ({
         relationTo: 'pages';
         value: number | Page;
       } | null)
@@ -1026,9 +1056,21 @@ export interface PartnersSelect<T extends boolean = true> {
   _order?: T;
   name?: T;
   logo?: T;
-  category?: T;
+  partnerCategory?: T;
   website?: T;
   featured?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "partner-categories_select".
+ */
+export interface PartnerCategoriesSelect<T extends boolean = true> {
+  _order?: T;
+  title?: T;
+  generateSlug?: T;
+  slug?: T;
   updatedAt?: T;
   createdAt?: T;
 }

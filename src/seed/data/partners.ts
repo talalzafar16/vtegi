@@ -1,11 +1,12 @@
-type Category = 'distributor' | 'hardware' | 'software' | 'security' | 'cloud'
+type Category =
+  'Distributors' | 'Hardware vendors' | 'Software vendors' | 'Security vendors' | 'Cloud vendors'
 type SeedPartner = { name: string; logo: string; website: string; featured?: boolean }
 
 const group = (category: Category, partners: SeedPartner[]) =>
   partners.map((p) => ({ ...p, category }))
 
 export const partners = [
-  ...group('distributor', [
+  ...group('Distributors', [
     {
       name: 'Ingram Micro',
       logo: 'ingram.png',
@@ -33,7 +34,7 @@ export const partners = [
     },
     { name: 'Vertiv', logo: 'vertiv.png', website: 'https://www.vertiv.com' },
   ]),
-  ...group('hardware', [
+  ...group('Hardware vendors', [
     {
       name: 'Dell Technologies',
       logo: 'dell.png',
@@ -68,7 +69,7 @@ export const partners = [
     { name: 'Xerox', logo: 'xerox.png', website: 'https://www.xerox.com' },
     { name: 'Douglas Stewart EDU', logo: 'dsedu.png', website: 'https://www.dstewart.com' },
   ]),
-  ...group('software', [
+  ...group('Software vendors', [
     {
       name: 'Microsoft',
       logo: 'microsoft.png',
@@ -94,7 +95,7 @@ export const partners = [
     { name: 'Quest Software', logo: 'quest.png', website: 'https://www.quest.com' },
     { name: 'Atlassian', logo: 'atlassian.png', website: 'https://www.atlassian.com' },
   ]),
-  ...group('security', [
+  ...group('Security vendors', [
     { name: 'Splunk', logo: 'splunk.png', website: 'https://www.splunk.com', featured: true },
     {
       name: 'Symantec',
@@ -106,7 +107,7 @@ export const partners = [
     { name: 'Veritas', logo: 'veritas.png', website: 'https://www.veritas.com' },
     { name: 'RSA', logo: 'rsa.png', website: 'https://www.rsa.com' },
   ]),
-  ...group('cloud', [
+  ...group('Cloud vendors', [
     { name: 'AWS', logo: 'aws.png', website: 'https://aws.amazon.com', featured: true },
     { name: 'Pax8', logo: 'pax8.png', website: 'https://www.pax8.com' },
     { name: 'Cloudera', logo: 'cloudera.png', website: 'https://www.cloudera.com' },

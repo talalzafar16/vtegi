@@ -16,6 +16,7 @@ import { Leads } from './collections/Leads'
 import { Media } from './collections/Media'
 import { News } from './collections/News'
 import { Pages } from './collections/Pages'
+import { PartnerCategories } from './collections/PartnerCategories'
 import { Partners } from './collections/Partners'
 import { QuoteRequests } from './collections/QuoteRequests'
 import { Solutions } from './collections/Solutions'
@@ -63,6 +64,7 @@ export default buildConfig({
     Solutions,
     Capabilities,
     Partners,
+    PartnerCategories,
     Pages,
     News,
     Events,

@@ -5,8 +5,7 @@ import Image from 'next/image'
 import { PageHero } from '@/components/ui/page-hero'
 import { Section } from '@/components/ui/section'
 import { Heading } from '@/components/ui/typography'
-import { partnerCategories } from '@/collections/Partners'
-import { getPartners } from '@/lib/cms'
+import { getPartnerCategories, getPartners } from '@/lib/cms'
 import { asMedia } from '@/lib/media'
 
 export const metadata: Metadata = {
@@ -15,21 +14,18 @@ export const metadata: Metadata = {
     'VTEGI works with leading distributors and hardware, software, security and cloud vendors.',
 }
 
-const categoryTitles: Record<(typeof partnerCategories)[number]['value'], string> = {
-  distributor: 'Distributors',
-  hardware: 'Hardware vendors',
-  software: 'Software vendors',
-  security: 'Security vendors',
-  cloud: 'Cloud vendors',
-}
-
+/** Sections in the order of Partner Categories; empty categories are left out. */
 export default async function PartnersPage() {
-  const partners = await getPartners()
-  const groups = partnerCategories
-    .map(({ value }) => ({
-      value,
-      title: categoryTitles[value],
-      partners: partners.filter((p) => p.category === value),
+  const [categories, partners] = await Promise.all([getPartnerCategories(), getPartners()])
+  const groups = categories
+    .map((category) => ({
+      value: category.slug,
+      title: category.title,
+      partners: partners.filter((p) =>
+        typeof p.partnerCategory === 'object'
+          ? p.partnerCategory.id === category.id
+          : p.partnerCategory === category.id,
+      ),
     }))
     .filter((group) => group.partners.length > 0)
 

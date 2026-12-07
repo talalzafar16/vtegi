@@ -3,14 +3,6 @@ import type { CollectionConfig } from 'payload'
 import { anyone, authenticated } from '@/access'
 import { revalidateHooks } from '@/hooks/revalidate'
 
-export const partnerCategories = [
-  { label: 'Distributor', value: 'distributor' },
-  { label: 'Hardware', value: 'hardware' },
-  { label: 'Software', value: 'software' },
-  { label: 'Security', value: 'security' },
-  { label: 'Cloud', value: 'cloud' },
-] as const
-
 export const Partners: CollectionConfig = {
   slug: 'partners',
   orderable: true,
@@ -18,7 +10,7 @@ export const Partners: CollectionConfig = {
     group: 'Website',
     description: 'Vendor and distributor logos for the home page and the Partners page.',
     useAsTitle: 'name',
-    defaultColumns: ['name', 'category', 'featured'],
+    defaultColumns: ['name', 'partnerCategory', 'featured'],
   },
   access: { read: anyone, create: authenticated, update: authenticated, delete: authenticated },
   hooks: revalidateHooks,
@@ -26,10 +18,12 @@ export const Partners: CollectionConfig = {
     { name: 'name', type: 'text', required: true },
     { name: 'logo', type: 'upload', relationTo: 'media', required: true },
     {
-      name: 'category',
-      type: 'select',
+      name: 'partnerCategory',
+      label: 'Category',
+      type: 'relationship',
+      relationTo: 'partner-categories',
       required: true,
-      options: [...partnerCategories],
+      admin: { description: 'Add new categories under Website → Partner Categories.' },
     },
     { name: 'website', type: 'text' },
     {

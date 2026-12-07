@@ -117,12 +117,32 @@ for (const { description, ...capability } of capabilities) {
   log(`capability: ${capability.title}`)
 }
 
-for (const { logo, ...partner } of partners) {
+// Partner categories normally exist already (a migration creates them); matched by title.
+const categoryIds = new Map<string, number>()
+for (const title of new Set(partners.map((p) => p.category))) {
+  const { docs } = await payload.find({
+    collection: 'partner-categories',
+    where: { title: { equals: title } },
+    limit: 1,
+    depth: 0,
+  })
+  const slug = title.toLowerCase().replace(/\s+/g, '-')
+  const doc =
+    docs[0] ??
+    (await payload.create({ collection: 'partner-categories', context, data: { title, slug } }))
+  categoryIds.set(title, doc.id)
+}
+
+for (const { logo, category, ...partner } of partners) {
   if (await exists('partners', 'name', partner.name)) continue
   await payload.create({
     collection: 'partners',
     context,
-    data: { ...partner, logo: await upload('partners', logo, `${partner.name} logo`) },
+    data: {
+      ...partner,
+      partnerCategory: categoryIds.get(category)!,
+      logo: await upload('partners', logo, `${partner.name} logo`),
+    },
   })
   log(`partner: ${partner.name}`)
 }
